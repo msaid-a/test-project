@@ -1,9 +1,6 @@
-import { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [count, setCount] = useState(0);
-
   return (
     <main className="min-h-screen p-8 bg-gray-100">
       <div className="flex flex-col items-center mb-8">
