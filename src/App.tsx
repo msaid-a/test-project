@@ -1,6 +1,36 @@
+import { useEffect } from "react";
 import "./App.css";
+import axios from "axios";
 
 function App() {
+  const getPokemonList = async (offset: number, limit: number) => {
+    try {
+      const response = await axios.get(
+        `https://pokeapi.co/api/v2/pokemon?offset=${offset}&limit=${limit}`
+      );
+      return {
+        data: {
+          count: response.data.count,
+          results: response.data,
+        },
+        error: null,
+      };
+    } catch (error) {
+      return { data: null, error };
+    }
+  };
+
+  const fetchPokemon = async (offset: number, limit: number) => {
+    try {
+      const response = await getPokemonList(offset, limit);
+      if (!response.data) throw new Error("No data");
+    } catch (error) {}
+  };
+
+  useEffect(() => {
+    fetchPokemon(0, 20);
+  }, []);
+
   return (
     <main className="min-h-screen p-8 bg-gray-100">
       <div className="flex flex-col items-center mb-8">
